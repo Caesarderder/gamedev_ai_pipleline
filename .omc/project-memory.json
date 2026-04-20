@@ -1,0 +1,89 @@
+{
+  "version": "1.0.0",
+  "lastScanned": 1776518969617,
+  "projectRoot": "C:\\Users\\GeekCaesar\\workspace\\gamedev\\caesarpipline",
+  "techStack": {
+    "languages": [
+      {
+        "name": "JavaScript/TypeScript",
+        "version": null,
+        "confidence": "high",
+        "markers": [
+          "package.json"
+        ]
+      }
+    ],
+    "frameworks": [],
+    "packageManager": "npm",
+    "runtime": null
+  },
+  "build": {
+    "buildCommand": null,
+    "testCommand": null,
+    "lintCommand": null,
+    "devCommand": null,
+    "scripts": {}
+  },
+  "conventions": {
+    "namingStyle": null,
+    "importStyle": null,
+    "testPattern": null,
+    "fileOrganization": null
+  },
+  "structure": {
+    "isMonorepo": false,
+    "workspaces": [],
+    "mainDirectories": [],
+    "gitBranches": null
+  },
+  "customNotes": [],
+  "directoryMap": {
+    "godot": {
+      "path": "godot",
+      "purpose": null,
+      "fileCount": 38,
+      "lastAccessed": 1776518969601,
+      "keyFiles": [
+        "AGENTS.md",
+        "AUTHORS.md",
+        "CHANGELOG.md",
+        "CONTRIBUTING.md",
+        "COPYRIGHT.txt"
+      ]
+    },
+    "misc": {
+      "path": "misc",
+      "purpose": null,
+      "fileCount": 0,
+      "lastAccessed": 1776518969602,
+      "keyFiles": []
+    }
+  },
+  "hotPaths": [
+    {
+      "path": "misc\\godot_mcp\\skills.md",
+      "accessCount": 1,
+      "lastAccessed": 1776519323267,
+      "type": "file"
+    },
+    {
+      "path": "misc\\godot_mcp\\plugin.gd",
+      "accessCount": 1,
+      "lastAccessed": 1776519323319,
+      "type": "file"
+    },
+    {
+      "path": "misc\\godot_mcp\\command_router.gd",
+      "accessCount": 1,
+      "lastAccessed": 1776519446453,
+      "type": "file"
+    },
+    {
+      "path": "misc\\godot_mcp\\commands\\scene_commands.gd",
+      "accessCount": 1,
+      "lastAccessed": 1776519446463,
+      "type": "file"
+    }
+  ],
+  "userDirectives": []
+}
