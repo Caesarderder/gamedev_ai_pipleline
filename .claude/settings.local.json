@@ -1,0 +1,12 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(rm -rf src/phaser/.git)",
+      "Bash(git submodule:*)",
+      "Bash(rm -rf src/phaser)",
+      "Bash(rm -rf .git/modules/src/phaser)",
+      "Bash(rm -rf src/.git)",
+      "Bash(git add:*)"
+    ]
+  }
+}
