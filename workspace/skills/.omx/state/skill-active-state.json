@@ -1,0 +1,11 @@
+{
+  "version": 1,
+  "active": false,
+  "skill": "ultrawork",
+  "keyword": "$ultrawork",
+  "phase": "completing",
+  "activated_at": "2026-05-07T15:43:06.590Z",
+  "updated_at": "2026-05-07T17:09:25.944Z",
+  "source": "keyword-detector",
+  "input_lock": null
+}

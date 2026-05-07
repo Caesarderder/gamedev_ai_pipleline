@@ -69,6 +69,22 @@
 
 ## 核心玩法模式
 
+### 职场模拟类
+
+```markdown
+## 核心元素
+- 资源压力: 现金、疲劳、快乐、尊严、口碑
+- 工作行动: 写功能、修 Bug、融资沟通、休息恢复
+- 随机事件: 需求变更、测试反馈、会议取消、咖啡加班
+- 结局判断: 项目完成、现金断裂、精神离职、排期延期
+
+## 设计原则
+- 幽默来自选择后果和数值反差, 不是单句吐槽
+- 惩罚必须可读: 每次行动都明确改变资源
+- 正反馈保留: 项目进度和口碑让玩家愿意重开优化
+- 打工苦楚通过系统压力呈现: 做游戏也是资源被压榨的劳动循环
+```
+
 ### 平台跳跃类
 
 ```markdown
@@ -331,3 +347,37 @@ difficulty = base_difficulty * (1 + growth_rate)^level
 - [ ] 教程完整可玩
 - [ ] 错误处理友好
 - [ ] 重玩动机充足
+
+---
+
+## Skill 维护决策
+
+### caesar-gamedev:skill-creator
+
+```markdown
+## 决策
+- 维护 `.codex/skills/caesar-gamedev-skill-creator` 作为 Caesar gamedev skill 创建入口。
+- 新建 Caesar gamedev skill 默认放在 `.codex/skills/<skill-name>/SKILL.md`。
+- `skills/caesar-gamedev` 作为本地 collected source library 和历史插件镜像, 不作为默认创建目标。
+- 创建流程必须先读取本地 collected skills, 再按需联网核验最佳实践。
+- 新 skill 必须记录关键路径决策, 并遵守 Phaser 原型 / Godot 生产边界。
+- Caesar gamedev skill 正文默认使用中文；`name`、`description` 等系统元数据仍保持合法 frontmatter。
+
+## 理由
+- 本地 `skills/caesar-gamedev` 已经收集 Phaser、Godot、策划、测试、制作人、美术、音效等来源。
+- skill frontmatter 的 `description` 是触发关键, 需要专门流程保证可发现性。
+- 大量参考材料应保留在 collected sources 或 `references/`, 避免每个 SKILL.md 变成泛化资料堆。
+```
+
+### caesar-gamedev:producer-brainstorm
+
+```markdown
+## 决策
+- 在 `.codex/skills/producer-brainstorm` 增加早期制作人创意访谈 skill。
+- 该 skill 用中文正文, 用于把一句游戏想法扩展成玩法、主题、目标玩家、参考游戏和下一步验证问题。
+- 定位在 GDD 和 Phaser 原型计划之前, 先聊天、追问、发散和收敛, 不直接进入实现。
+
+## 理由
+- 现有 `game-concept-expander` 更偏结构化概念简报；`producer-brainstorm` 需要承担更前置的对话式创意探索。
+- 制作人视角应先识别玩家体验、范围风险和验证问题, 避免一句想法直接膨胀成不可控生产方案。
+```

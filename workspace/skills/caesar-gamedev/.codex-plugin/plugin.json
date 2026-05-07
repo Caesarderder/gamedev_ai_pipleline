@@ -1,0 +1,34 @@
+{
+  "name": "caesar-gamedev",
+  "version": "0.1.0",
+  "description": "Private game-design planning skills for an AI-assisted Phaser prototype to Godot production pipeline.",
+  "author": {
+    "name": "GeekCaesar"
+  },
+  "license": "UNLICENSED",
+  "keywords": [
+    "gamedev",
+    "game-design",
+    "phaser",
+    "godot",
+    "prototype",
+    "playtest"
+  ],
+  "skills": "./skills/",
+  "interface": {
+    "displayName": "Caesar Gamedev",
+    "shortDescription": "Plan Phaser prototypes and Godot games",
+    "longDescription": "A private skill bundle for turning rough game ideas into constrained design docs, Phaser prototype specs, playtest-driven iteration notes, and Godot production requirements.",
+    "developerName": "GeekCaesar",
+    "category": "Coding",
+    "capabilities": [
+      "Interactive",
+      "Write"
+    ],
+    "defaultPrompt": [
+      "Expand this game idea into a Phaser prototype plan and Godot-ready design direction."
+    ],
+    "brandColor": "#0F766E",
+    "screenshots": []
+  }
+}

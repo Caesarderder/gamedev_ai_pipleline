@@ -1,0 +1,16 @@
+{
+  "directives": [
+    {
+      "directive": "Caesar gamedev skills should be written in Chinese by default. Keep required skill-system metadata keys such as name and description valid, but write skill bodies, workflows, output headings, and examples in Chinese unless the user requests another language.",
+      "priority": "normal",
+      "context": "caesar-gamedev skill authoring",
+      "timestamp": "2026-05-07T17:46:58.964Z"
+    },
+    {
+      "directive": "Create Caesar gamedev skills under `.codex/skills/<skill-name>/SKILL.md` by default. Treat `skills/caesar-gamedev/` as a collected source library/reference archive and legacy plugin mirror, not the default output location, unless the user explicitly asks to mirror there.",
+      "priority": "high",
+      "context": "Caesar gamedev skill creation path",
+      "timestamp": "2026-05-07T17:55:39.937Z"
+    }
+  ]
+}

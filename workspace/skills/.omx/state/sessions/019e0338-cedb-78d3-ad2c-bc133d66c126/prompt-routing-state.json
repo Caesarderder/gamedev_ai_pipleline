@@ -1,0 +1,12 @@
+{
+  "version": 1,
+  "last_triage": {
+    "lane": "LIGHT",
+    "destination": "explore",
+    "reason": "question_or_explanation",
+    "prompt_signature": "sha256:e58cb43217a1cf815a0c1330a98091f5301d2ac75c6e29d2dc736b9dabb0e2c5",
+    "turn_id": "019e0369-6164-76e2-b4a0-2a1a2b2d9e92",
+    "created_at": "2026-05-07T17:08:21.640Z"
+  },
+  "suppress_followup": true
+}

@@ -1,0 +1,4 @@
+interface:
+  display_name: "Caesar Game Skill Creator"
+  short_description: "Create and maintain Caesar game skills"
+  default_prompt: "Create or update a Caesar gamedev skill from local collected skills and current best practices."
