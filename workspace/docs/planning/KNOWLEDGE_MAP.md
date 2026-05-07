@@ -6,6 +6,32 @@
 
 ---
 
+## 当前项目索引
+
+| 项目 | 类型 | 当前阶段 | 策划入口 | 备注 |
+|------|------|----------|----------|------|
+| 今天公司还没倒 | 2D 像素风游戏公司经营 / 项目管理模拟 | Phaser 原型前设计整理 | [today-company-still-alive/README.md](today-company-still-alive/README.md) | 玩家用第一桶金开游戏公司，管理小人团队并把游戏上线 |
+
+### 《今天公司还没倒》策划文件夹
+
+```text
+docs/planning/today-company-still-alive/
+  README.md            # 项目策划入口
+  GDD.md               # 轻量 GDD
+  KNOWLEDGE_MAP.md     # 项目级知识地图
+```
+
+### 当前项目约束
+
+```yaml
+- "当前只维护轻量 GDD 和知识地图"
+- "Phaser 仅用于原型验证"
+- "Godot 仅作为正式生产预留"
+- "不提前补全未确认剧情、角色、公司名、经济数值和上线承诺"
+```
+
+---
+
 ## 约束层 (Constraints Layer)
 
 ### 硬性约束
