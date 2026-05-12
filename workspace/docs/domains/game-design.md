@@ -46,6 +46,9 @@ related:
 ## 入口
 
 - [KM:reference.game-design-patterns](../references/projects/game-design-patterns.md)
+- 一句 idea 深聊：[KM:workflow.game-idea-interview](../workflows/game-idea-interview.md)
+- 游戏循环与 meta 设计：[KM:workflow.game-loop-meta-design](../workflows/game-loop-meta-design.md)
+- 游戏系统策划方案：[KM:workflow.game-system-spec](../workflows/game-system-spec.md)
 
 ## 验证
 
@@ -54,4 +57,7 @@ Playtest 后检查玩家是否能复述操作后果、失败原因和重玩动�
 ## 相关节点
 
 - [KM:domain.planning](planning.md)
+- [KM:workflow.game-idea-interview](../workflows/game-idea-interview.md)
+- [KM:workflow.game-loop-meta-design](../workflows/game-loop-meta-design.md)
+- [KM:workflow.game-system-spec](../workflows/game-system-spec.md)
 - [KM:domain.today-company-still-alive](today-company-still-alive.md)

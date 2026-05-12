@@ -49,6 +49,10 @@ related:
 ## 入口
 
 - 策划模板：[KM:reference.planning-templates](../references/projects/planning-templates.md)
+- 轻量 GDD 整理：[KM:workflow.lightweight-gdd-maintenance](../workflows/lightweight-gdd-maintenance.md)
+- 一句 idea 深聊：[KM:workflow.game-idea-interview](../workflows/game-idea-interview.md)
+- 游戏循环与 meta 设计：[KM:workflow.game-loop-meta-design](../workflows/game-loop-meta-design.md)
+- 游戏系统策划方案：[KM:workflow.game-system-spec](../workflows/game-system-spec.md)
 - 当前项目：[KM:domain.today-company-still-alive](today-company-still-alive.md)
 
 ## 验证
@@ -58,4 +62,7 @@ related:
 ## 相关节点
 
 - [KM:workflow.impact-map](../workflows/impact-map.md)
+- [KM:workflow.lightweight-gdd-maintenance](../workflows/lightweight-gdd-maintenance.md)
+- [KM:workflow.game-loop-meta-design](../workflows/game-loop-meta-design.md)
+- [KM:workflow.game-system-spec](../workflows/game-system-spec.md)
 - [KM:workflow.knowledge-map-maintenance](../workflows/knowledge-map-maintenance.md)

@@ -45,6 +45,7 @@ related:
 | `docs/decisions/` | 决策层：长期结构决策 |
 | `docs/runbooks/` | 执行层：可重复运行的检查和维护命令 |
 | `docs/quality/` | 传感层：lint、过期文档和审查标准 |
+| `assets/` | 实际资源层：按项目保存美术、音频、视频和源文件 |
 
 ## 事实优先级
 
@@ -64,3 +65,4 @@ related:
 - 开工前影响分析：[KM:workflow.impact-map](workflows/impact-map.md)
 - 写代码与审查：[KM:workflow.code-writing-review](workflows/code-writing-review.md)
 - 维护知识地图：[KM:workflow.knowledge-map-maintenance](workflows/knowledge-map-maintenance.md)
+- 维护资源清单：[KM:reference.asset-index](references/indexes/asset-index.md)

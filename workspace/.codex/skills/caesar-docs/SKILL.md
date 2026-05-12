@@ -43,6 +43,7 @@ description: 用于初始化、更新或审查仓库知识地图，使其成为�
 
 需要从零创建、规范化或判断知识地图结构时，按需读取这些 reference：
 
+- [references/harness-design.md](references/harness-design.md)：给人读的 harness 分层说明，解释 `docs/`、skill、agent/subagent 和执行顺序的边界。
 - [references/knowledge-map-structure.md](references/knowledge-map-structure.md)：目录结构、最小启动集、初始化策略。
 - [references/directory-operations.md](references/directory-operations.md)：不同目录新增、修改、维护时的同步操作。
 - [references/index-structure.md](references/index-structure.md)：公共入口、控制入口、工作流索引、领域索引和实现索引。

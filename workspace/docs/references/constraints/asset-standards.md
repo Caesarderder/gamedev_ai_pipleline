@@ -8,22 +8,26 @@ last_verified: 2026-05-11
 source_of_truth:
   - docs/domains/art.md
   - docs/domains/audio.md
+  - docs/domains/video.md
 validated_by:
   - migrated-from-docs-art-audio-knowledge-map
+  - manual-asset-organization-update
 tags:
   - reference:asset-standards
   - domain:art
   - domain:audio
+  - domain:video
 related:
   - domain.art
   - domain.audio
+  - domain.video
 ---
 
 # 资源规范
 
 ## 目标
 
-集中保存旧美术与音频知识地图中的可复用资源规范。
+集中保存美术、音频和视频资源的可复用规范。`docs/` 记录用途、状态、授权和验收；`assets/` 保存实际资源文件。
 
 ## 事实
 
@@ -70,14 +74,68 @@ related:
 - 命名格式：`{sound_category}_{specific_name}_{variant}.ogg`，例如 `sfx_ui_click.ogg`、`bgm_main_menu_loop.ogg`。
 - 混音默认参考：BGM 0.7、UI 0.8、玩家音效 1.0、敌人音效 0.8、环境音 0.6。
 
+### 视频资源
+
+| 类别 | 推荐格式 | 用途 |
+| --- | --- | --- |
+| trailer | MP4/WebM | 宣传片、商店页素材 |
+| cutscene | MP4/WebM 或引擎内序列 | 过场动画 |
+| capture | MP4/WebM | 原型录屏、playtest 证据 |
+| animatic | MP4/WebM/GIF | 分镜预览、节奏验证 |
+
+约束：
+
+- 视频必须记录用途、来源、授权、分辨率、帧率和导出目标。
+- 原型录屏放入 `assets/<game-id>/video/captures/`，同时在 `docs/references/projects/<game-id>/assets.md` 登记。
+- 宣传片和过场动画必须有脚本或镜头表；脚本文档放 `docs/references/projects/<game-id>/`。
+- 大视频文件不要直接提交；超过 10MB 的二进制必须走外部存储或另行确认 Git LFS 策略。
+
+### 项目资源目录
+
+每个游戏项目使用同一结构：
+
+```text
+assets/<game-id>/
+  art/
+    characters/
+    environments/
+    ui/
+    vfx/
+  audio/
+    sfx/
+    bgm/
+    ambience/
+    voice/
+  video/
+    trailers/
+    cutscenes/
+    captures/
+  source/
+    psd/
+    aseprite/
+    blend/
+    project-files/
+```
+
+对应文档放：
+
+```text
+docs/references/projects/<game-id>/
+  assets.md
+  art-direction.md
+  audio-direction.md
+  video-direction.md
+```
+
 ## 入口或路径
 
-资源进入 Godot 前必须有清单、用途、授权和导入设置。
+资源进入 Phaser 或 Godot 前必须有清单、用途、授权和导入设置。项目级资源清单登记到 [KM:reference.asset-index](../indexes/asset-index.md)。
 
 ## 验证
 
-检查格式、尺寸、时长、命名、透明通道、循环点、混音参数和授权信息。
+检查格式、尺寸、时长、命名、透明通道、循环点、混音参数、视频导出参数和授权信息。
 
 ## 相关节点
 
 - [KM:domain.godot-production](../../domains/godot-production.md)
+- [KM:reference.asset-index](../indexes/asset-index.md)

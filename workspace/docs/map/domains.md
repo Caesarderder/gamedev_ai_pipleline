@@ -8,6 +8,7 @@ last_verified: 2026-05-11
 source_of_truth:
   - docs/domains/planning.md
   - docs/domains/game-design.md
+  - docs/domains/video.md
   - docs/domains/phaser-prototype.md
   - docs/domains/godot-production.md
 validated_by:
@@ -19,6 +20,7 @@ related:
   - domain.game-design
   - domain.art
   - domain.audio
+  - domain.video
   - domain.phaser-prototype
   - domain.godot-production
   - domain.skill-system
@@ -33,6 +35,7 @@ related:
 | `game-design` | [KM:domain.game-design](../domains/game-design.md) | 通用玩法模式、反馈机制、难度和教程设计 | [KM:reference.game-design-patterns](../references/projects/game-design-patterns.md) |
 | `art` | [KM:domain.art](../domains/art.md) | 美术资源规格、命名、交接和 Godot 导入要求 | [KM:reference.asset-standards](../references/constraints/asset-standards.md) |
 | `audio` | [KM:domain.audio](../domains/audio.md) | 音频格式、循环点、混音和音效交接 | [KM:reference.asset-standards](../references/constraints/asset-standards.md) |
+| `video` | [KM:domain.video](../domains/video.md) | 宣传片、过场动画、录屏素材和导出规格 | [KM:reference.asset-standards](../references/constraints/asset-standards.md) |
 | `phaser-prototype` | [KM:domain.phaser-prototype](../domains/phaser-prototype.md) | HTML5 原型验证、性能基准、移植建议 | [KM:reference.file-ownership](../references/indexes/file-ownership.md) |
 | `godot-production` | [KM:domain.godot-production](../domains/godot-production.md) | Godot 正式生产、工程质量和多平台预留 | [KM:reference.file-ownership](../references/indexes/file-ownership.md) |
 | `skill-system` | [KM:domain.skill-system](../domains/skill-system.md) | repo-local Caesar gamedev skills 与维护规则 | [KM:memory.caesar-gamedev-gdd-skill](../memory/caesar-gamedev-gdd-skill.md) |

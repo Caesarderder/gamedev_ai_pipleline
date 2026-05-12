@@ -8,6 +8,7 @@ last_verified: 2026-05-11
 source_of_truth:
   - docs/memory/today-company-still-alive-gdd-update.md
   - docs/memory/caesar-gamedev-gdd-skill.md
+  - docs/memory/caesar-docs-finder-docs-scope.md
 validated_by:
   - manual-docs-migration
 tags:
@@ -15,6 +16,7 @@ tags:
 related:
   - memory.today-company-still-alive-gdd-update
   - memory.caesar-gamedev-gdd-skill
+  - memory.caesar-docs-finder-docs-scope
 ---
 
 # 记忆索引
@@ -29,6 +31,7 @@ related:
 | --- | --- |
 | [KM:memory.today-company-still-alive-gdd-update](today-company-still-alive-gdd-update.md) | 《今天公司还没倒》轻量 GDD 方向 |
 | [KM:memory.caesar-gamedev-gdd-skill](caesar-gamedev-gdd-skill.md) | `caesar-gamedev-gdd` skill 创建决策 |
+| [KM:memory.caesar-docs-finder-docs-scope](caesar-docs-finder-docs-scope.md) | `caesar-docs-finder` 将知识地图限定为 `docs/` |
 
 ## 触发条件
 

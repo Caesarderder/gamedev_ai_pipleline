@@ -4,7 +4,7 @@ km_type: reference
 domain: cross-domain
 status: active
 owner: maintainers
-last_verified: 2026-05-11
+last_verified: 2026-05-12
 source_of_truth:
   - command:Get-ChildItem -Recurse
   - ARCHITEACHTURE.md
@@ -34,9 +34,12 @@ related:
 | `docs/domains/` | cross-domain | 领域边界 | 本次迁移 |
 | `docs/references/constraints/` | quality | 约束、规范和不可破坏规则 | 本次迁移 |
 | `docs/references/projects/` | planning | GDD、模板和可复用设计事实 | 本次迁移 |
+| `docs/references/projects/<game-id>/` | planning | 单个游戏项目的 GDD、资源需求、方向文档和资源清单 | 本次更新 |
+| `assets/<game-id>/` | cross-domain | 单个游戏项目的实际美术、音频、视频和源文件 | 本次更新 |
 | `phaser/` | phaser-prototype | HTML5 Phaser 原型、性能报告和移植建议 | `phaser/AGENTS.md` |
 | `godot/` | godot-production | Godot 生产预留和 agent 模板 | `godot/AGENTS.md` |
 | `.codex/skills/` | skill-system | repo-local Codex skills | 路径存在 |
+| `.codex/agents/` | skill-system | repo-local native agent 配置；`caesar` 负责总流程，`caesar-explorer` 只读定位，`caesar-executor` 受控执行，`caesar-verifier` 独立验证 | `.codex/agents/*.toml` |
 | `skills/` | skill-system | 外部/本地游戏开发技能库与参考仓库 | 路径存在 |
 | `.omx/` | agent-memory | OMX 运行状态和旧 wiki 来源；长期事实应迁入 `docs/` | `.omx/wiki` 已迁移 |
 
