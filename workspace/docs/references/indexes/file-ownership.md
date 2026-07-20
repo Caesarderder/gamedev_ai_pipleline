@@ -32,9 +32,11 @@ related:
 | `docs/` | cross-domain | 新知识地图唯一长期事实入口 | 本次迁移 |
 | `docs/map/` | cross-domain | 控制入口、schema、工作流、领域和不变量 | 本次迁移 |
 | `docs/domains/` | cross-domain | 领域边界 | 本次迁移 |
+| `docs/references/architecture/` | cross-domain | 仓库架构、引擎原型架构实践和跨领域结构参考 | 本次更新 |
 | `docs/references/constraints/` | quality | 约束、规范和不可破坏规则 | 本次迁移 |
 | `docs/references/projects/` | planning | GDD、模板和可复用设计事实 | 本次迁移 |
 | `docs/references/projects/<game-id>/` | planning | 单个游戏项目的 GDD、资源需求、方向文档和资源清单 | 本次更新 |
+| `docs/references/skills/` | skill-system | repo-local skill 清单、触发入口和执行面索引；不放通用架构最佳实践 | `docs/references/skills/phaser-skills.md` |
 | `assets/<game-id>/` | cross-domain | 单个游戏项目的实际美术、音频、视频和源文件 | 本次更新 |
 | `phaser/` | phaser-prototype | HTML5 Phaser 原型、性能报告和移植建议 | `phaser/AGENTS.md` |
 | `godot/` | godot-production | Godot 生产预留和 agent 模板 | `godot/AGENTS.md` |

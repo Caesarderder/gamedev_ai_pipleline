@@ -18,6 +18,9 @@ related:
   - domain.planning
   - domain.game-design
   - reference.today-company-still-alive-gdd
+  - reference.today-company-still-alive-prototype-plan
+  - reference.today-company-still-alive-program-production-plan
+  - reference.today-company-still-alive-emergent-memory-storefront
 ---
 
 # 《今天公司还没倒》领域
@@ -51,11 +54,15 @@ related:
 ## 入口
 
 - 轻量 GDD：[KM:reference.today-company-still-alive-gdd](../references/projects/today-company-still-alive-gdd.md)
+- 最小系统策划规格：[KM:reference.today-company-still-alive-minimal-system-spec](../references/projects/today-company-still-alive/minimal-system-spec.md)
+- 涌现记忆与成品商店页规格：[KM:reference.today-company-still-alive-emergent-memory-storefront](../references/projects/today-company-still-alive/emergent-memory-storefront-spec.md)
+- Phaser prototype 策划收敛：[KM:reference.today-company-still-alive-prototype-plan](../references/projects/prototype.md)
+- 程序制作计划：[KM:reference.today-company-still-alive-program-production-plan](../references/projects/today-company-still-alive/program-production-plan.md)
 - GDD 更新记忆：[KM:memory.today-company-still-alive-gdd-update](../memory/today-company-still-alive-gdd-update.md)
 
 ## 验证
 
-原型 Playtest 后检查玩家是否理解“老板决策 -> 小人行为 -> 项目状态 -> 发售结果”的因果链，并能描述自己的老板路线。
+原型 Playtest 后检查玩家是否理解“老板决策 -> 小人行为 -> 项目状态 -> 发售结果”的因果链，并能主动复述某个员工的连续遭遇，以及这段遭遇如何影响最终成品商店页。
 
 ## 相关节点
 

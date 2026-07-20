@@ -30,6 +30,8 @@ related:
 | `.omc/` | 本地工具状态 |
 | `.omx/` | OMX 运行状态、日志和旧 wiki；不作为长期知识地图入口 |
 | `docs/` | 本仓库知识地图与设计事实 |
+| `docs/references/architecture/` | 仓库架构、引擎原型架构实践和跨领域结构参考 |
+| `docs/references/skills/` | repo-local skill 清单、触发入口和执行面索引；通用架构最佳实践应放入 `docs/references/architecture/` |
 | `assets/` | 按游戏项目保存实际资源文件：美术、音频、视频和源文件 |
 | `phaser/` | Phaser 原型 |
 | `godot/` | Godot 生产预留和模板工程 |

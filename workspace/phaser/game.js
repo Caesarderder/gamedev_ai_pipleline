@@ -1,101 +1,25 @@
-// Phaser prototype: a humorous game-studio worker simulator.
+// Phaser adapter for the prototype. Gameplay state changes live in simulation.js.
+const simulation = window.CompanyGameSimulation.createSimulation();
+
 const config = {
     type: Phaser.AUTO,
-    width: 960,
-    height: 640,
+    width: 1120,
+    height: 680,
     parent: 'game-container',
-    backgroundColor: '#161820',
+    backgroundColor: '#151412',
     fps: { target: 60 },
     scale: {
         mode: Phaser.Scale.FIT,
         autoCenter: Phaser.Scale.CENTER_BOTH
     },
-    scene: {
-        preload,
-        create,
-        update
-    }
+    scene: { preload, create, update }
 };
 
 const game = new Phaser.Game(config);
 
-const stats = {
-    day: 1,
-    hour: 9,
-    money: 120,
-    code: 0,
-    bugs: 0,
-    joy: 72,
-    fatigue: 18,
-    dignity: 65,
-    reputation: 10,
-    projectProgress: 0,
-    maxDays: 15
-};
-
-const actions = [
-    {
-        key: 'ONE',
-        label: '1 Code',
-        title: '写功能',
-        detail: '把咖啡变成代码, 顺手引入两个宇宙级边界条件。',
-        cost: { fatigue: 10, joy: -5, dignity: -2, code: 15, bugs: 3, progress: 13 }
-    },
-    {
-        key: 'TWO',
-        label: '2 Fix',
-        title: '修 Bug',
-        detail: '修掉旧 Bug, 生成更有资历的新 Bug。',
-        cost: { fatigue: 8, joy: -4, dignity: 1, code: 3, bugs: -10, progress: 5 }
-    },
-    {
-        key: 'THREE',
-        label: '3 Pitch',
-        title: '忽悠投资',
-        detail: '把待办事项称为元宇宙级路线图。',
-        cost: { fatigue: 6, joy: -2, dignity: -5, money: 55, reputation: 8, bugs: 1 }
-    },
-    {
-        key: 'FOUR',
-        label: '4 Nap',
-        title: '工位摸鱼',
-        detail: '在需求文档后面打开一个像素级小窗。',
-        cost: { fatigue: -22, joy: 15, dignity: 3, reputation: -2, progress: -3 }
-    }
-];
-
-const events = [
-    {
-        text: '老板说: 这个改动很小, 只是把 2D 游戏改成开放世界。',
-        apply: () => ({ fatigue: 8, joy: -8, bugs: 4 })
-    },
-    {
-        text: '发行商喜欢你的 Demo, 但希望它同时更轻松、更硬核、更免费、更赚钱。',
-        apply: () => ({ money: 35, dignity: -4, reputation: 4 })
-    },
-    {
-        text: '程序员把变量命名为 finalFinalRealFinal, 全组肃然起敬。',
-        apply: () => ({ joy: 6, bugs: 2, code: 4 })
-    },
-    {
-        text: '玩家测试反馈: 很好玩, 但是我不想玩。策划陷入沉思。',
-        apply: () => ({ joy: -6, reputation: 2, progress: 2 })
-    },
-    {
-        text: '你用一杯便利店咖啡换来三小时幻觉生产力。',
-        apply: () => ({ fatigue: 12, code: 10, money: -12, progress: 8 })
-    },
-    {
-        text: '团队会议取消了。大家第一次听见空调的声音。',
-        apply: () => ({ fatigue: -10, joy: 8, progress: 3 })
-    }
-];
-
 let ui = {};
-let keys = {};
-let worker;
-let moodBubble;
-let outcomeShown = false;
+let workerViews = [];
+let autoPaused = false;
 
 function preload() {
 }
@@ -103,306 +27,495 @@ function preload() {
 function create() {
     createTextures(this);
     drawOffice(this);
-
-    worker = this.add.sprite(190, 420, 'worker');
-    worker.setScale(2);
-
-    moodBubble = this.add.text(190, 330, '今天也要把梦想拆成 Jira 子任务', {
-        fontFamily: 'Arial',
-        fontSize: '16px',
-        color: '#f7f0d6',
-        align: 'center',
-        wordWrap: { width: 250 }
-    }).setOrigin(0.5);
-
-    this.tweens.add({
-        targets: worker,
-        y: 425,
-        duration: 900,
-        yoyo: true,
-        repeat: -1,
-        ease: 'Sine.easeInOut'
-    });
-
-    ui.title = this.add.text(32, 24, '打工游戏开发工作室: 今天也是被排期牵着走的一天', {
-        fontFamily: 'Arial',
-        fontSize: '24px',
-        color: '#f8f3df'
-    });
-
-    ui.stats = this.add.text(32, 72, '', {
-        fontFamily: 'Arial',
-        fontSize: '16px',
-        color: '#d7def2',
-        lineSpacing: 8
-    });
-
-    ui.project = this.add.text(500, 84, '', {
-        fontFamily: 'Arial',
-        fontSize: '17px',
-        color: '#eef4ff',
-        lineSpacing: 8,
-        wordWrap: { width: 410 }
-    });
-
-    ui.log = this.add.text(500, 240, '', {
-        fontFamily: 'Arial',
-        fontSize: '16px',
-        color: '#f2d29b',
-        lineSpacing: 7,
-        wordWrap: { width: 410 }
-    });
-
-    ui.actions = [];
-    actions.forEach((action, index) => {
-        const y = 500 + index * 34;
-        const text = this.add.text(46, y, `${action.label}: ${action.title} - ${action.detail}`, {
-            fontFamily: 'Arial',
-            fontSize: '15px',
-            color: '#f5f7fb',
-            backgroundColor: '#293042',
-            padding: { x: 10, y: 5 },
-            fixedWidth: 430
-        });
-        ui.actions.push(text);
-        keys[action.key] = this.input.keyboard.addKey(Phaser.Input.Keyboard.KeyCodes[action.key]);
-    });
-
-    ui.restart = this.add.text(500, 560, 'R: 重新开档 | 目标: 15 天内把游戏做出来, 同时尽量保留一点人样', {
-        fontFamily: 'Arial',
-        fontSize: '15px',
-        color: '#b9c7df'
-    });
-    keys.R = this.input.keyboard.addKey(Phaser.Input.Keyboard.KeyCodes.R);
-
-    logMessage('你租下半间办公室, 招牌写着"独立游戏", 工位写着"独立承担"。');
+    createWorkers(this);
+    createUi(this);
+    createAutoTimer(this);
+    exposeDebugState();
     refreshUi();
 }
 
 function update() {
-    if (Phaser.Input.Keyboard.JustDown(keys.R)) {
-        resetGame();
-        return;
-    }
-
-    if (outcomeShown) {
-        return;
-    }
-
-    actions.forEach((action) => {
-        if (Phaser.Input.Keyboard.JustDown(keys[action.key])) {
-            takeAction(this, action);
-        }
-    });
 }
 
 function createTextures(scene) {
     const graphics = scene.make.graphics({ x: 0, y: 0, add: false });
-    graphics.fillStyle(0x3f8cff, 1);
-    graphics.fillRoundedRect(10, 0, 28, 34, 8);
-    graphics.fillStyle(0xf4c27a, 1);
-    graphics.fillCircle(24, -6, 12);
-    graphics.fillStyle(0x252a38, 1);
-    graphics.fillRect(12, 34, 10, 20);
-    graphics.fillRect(26, 34, 10, 20);
-    graphics.fillStyle(0xffe063, 1);
-    graphics.fillRect(8, 10, 32, 8);
-    graphics.generateTexture('worker', 48, 58);
+    graphics.fillStyle(0xffffff, 1);
+    graphics.fillRoundedRect(8, 10, 34, 34, 8);
+    graphics.fillCircle(25, 4, 12);
+    graphics.fillRect(13, 44, 10, 18);
+    graphics.fillRect(29, 44, 10, 18);
+    graphics.generateTexture('worker', 52, 66);
     graphics.destroy();
 }
 
 function drawOffice(scene) {
-    scene.add.rectangle(480, 320, 960, 640, 0x161820);
-    scene.add.rectangle(480, 466, 960, 150, 0x202431);
-    scene.add.rectangle(180, 454, 250, 24, 0x66513f);
-    scene.add.rectangle(180, 438, 190, 20, 0x2c3446);
-    scene.add.rectangle(180, 432, 160, 8, 0x8fd3ff);
-    scene.add.rectangle(306, 398, 42, 112, 0x33394a);
-    scene.add.rectangle(684, 166, 370, 136, 0x202636).setStrokeStyle(2, 0x46516c);
-    scene.add.text(520, 120, '白板: 伟大路线图', {
-        fontFamily: 'Arial',
-        fontSize: '18px',
-        color: '#f8f3df'
-    });
-    scene.add.text(526, 154, '- 今天做完核心玩法\n- 明天融资\n- 后天成为行业灯塔\n- 大后天补昨天的 Bug', {
-        fontFamily: 'Arial',
-        fontSize: '15px',
-        color: '#bfc9dc',
-        lineSpacing: 7
-    });
+    scene.add.rectangle(560, 340, 1120, 680, 0x151412);
+    scene.add.rectangle(380, 470, 610, 170, 0x24221e);
+    scene.add.rectangle(395, 500, 470, 32, 0x695542);
+    scene.add.rectangle(395, 476, 420, 26, 0x2f2b24);
+    scene.add.rectangle(402, 468, 350, 8, 0x7fc8c3);
+    scene.add.rectangle(760, 330, 360, 118, 0x24211c).setStrokeStyle(2, 0x6a5d47);
+    scene.add.text(602, 280, '白板: 8 周后必须上线', textStyle(18, '#f8f3df'));
+    scene.add.text(612, 316, '- 定公司策略\n- 小人自动执行\n- 事故来了再拍板', textStyle(15, '#c8d4e8', 7));
 }
 
-function takeAction(scene, action) {
-    applyDelta(action.cost);
-    stats.hour += 2;
-    animateWorker(scene, action.key);
-    logMessage(`${timeLabel()} ${action.title}: ${action.detail}`);
-
-    if (Phaser.Math.Between(1, 100) <= 45) {
-        const event = Phaser.Utils.Array.GetRandom(events);
-        applyDelta(event.apply());
-        logMessage(event.text);
-    }
-
-    if (stats.hour >= 21) {
-        endDay();
-    }
-
-    clampStats();
-    refreshUi();
-    checkOutcome();
-}
-
-function animateWorker(scene, key) {
-    const tintByAction = {
-        ONE: 0x77c5ff,
-        TWO: 0xff9a6e,
-        THREE: 0xffe66d,
-        FOUR: 0xa2ff9e
-    };
-    worker.setTint(tintByAction[key]);
-    scene.time.delayedCall(260, () => worker.clearTint());
-    scene.tweens.add({
-        targets: worker,
-        angle: key === 'FOUR' ? -8 : 8,
-        duration: 120,
-        yoyo: true,
-        repeat: 1
+function createWorkers(scene) {
+    const positions = [
+        { x: 210, y: 412 },
+        { x: 340, y: 438 },
+        { x: 470, y: 405 },
+        { x: 600, y: 432 }
+    ];
+    workerViews = simulation.getState().employees.map((employee, index) => {
+        const position = positions[index];
+        const sprite = scene.add.sprite(position.x, position.y, 'worker').setScale(1.62);
+        sprite.setTint(employee.tint);
+        const label = scene.add.text(position.x, position.y + 58, employee.name, textStyle(14, '#f5f1dc')).setOrigin(0.5);
+        const bubble = scene.add.text(position.x, position.y - 62, employee.mood, {
+            ...textStyle(13, '#f7f0d6'),
+            align: 'center',
+            wordWrap: { width: 128 }
+        }).setOrigin(0.5);
+        scene.tweens.add({ targets: sprite, y: position.y + 6, duration: 900, yoyo: true, repeat: -1 });
+        return { sprite, label, bubble };
     });
 }
 
-function endDay() {
-    const bugTax = Math.max(0, stats.bugs - 18);
-    stats.money -= 28;
-    stats.fatigue += 12;
-    stats.joy -= 4;
-    stats.projectProgress -= Math.floor(bugTax / 2);
-    stats.hour = 9;
-    stats.day += 1;
-
-    logMessage(`第 ${stats.day - 1} 天结束: 房租和外卖扣 28, Bug 债务扣 ${Math.floor(bugTax / 2)} 进度。`);
-
-    if (stats.fatigue > 82) {
-        stats.dignity -= 8;
-        stats.joy -= 8;
-        logMessage('过劳警报: 你盯着编译进度条, 觉得它比人生更有方向。');
-    }
-}
-
-function checkOutcome() {
-    if (stats.projectProgress >= 100) {
-        const ending = stats.dignity >= 35 && stats.joy >= 25
-            ? '游戏上线了。玩家说"有点意思", 你说"那就值了", 然后打开下一版排期。'
-            : '游戏上线了。下载量不错, 但你已经能用眼神识别需求变更的脚步声。';
-        showOutcome(`小有成就`, ending);
-    } else if (stats.money <= 0) {
-        showOutcome('现金流断裂', '工作室倒了, 但你获得一项新技能: 把失败包装成创业复盘。');
-    } else if (stats.dignity <= 0 || stats.joy <= 0) {
-        showOutcome('精神离职', '你还坐在工位上, 但灵魂已经提交了离职申请。');
-    } else if (stats.day > stats.maxDays) {
-        showOutcome('延期发布', '第 15 天过去了, 项目还差一点点。所谓一点点, 指一个完整游戏。');
-    }
-}
-
-function showOutcome(title, body) {
-    outcomeShown = true;
-    logMessage(`${title}: ${body}`);
-    moodBubble.setText('结局达成: ' + title);
-    ui.restart.setText('R: 再开一局, 继续证明做游戏也是打工');
-    refreshUi();
-}
-
-function resetGame() {
-    Object.assign(stats, {
-        day: 1,
-        hour: 9,
-        money: 120,
-        code: 0,
-        bugs: 0,
-        joy: 72,
-        fatigue: 18,
-        dignity: 65,
-        reputation: 10,
-        projectProgress: 0,
-        maxDays: 15
+function createUi(scene) {
+    ui.company = document.getElementById('company-stats');
+    ui.project = document.getElementById('project-stats');
+    ui.briefing = document.getElementById('briefing-card');
+    ui.lastResult = document.getElementById('last-result');
+    ui.employee = document.getElementById('employee-stats');
+    ui.memory = document.getElementById('memory-log');
+    ui.actionButtons = document.getElementById('action-buttons');
+    ui.restart = document.getElementById('restart-button');
+    ui.pause = document.getElementById('pause-button');
+    ui.autoStatus = document.getElementById('auto-status');
+    ui.weekTrack = document.getElementById('week-track');
+    ui.outcome = document.getElementById('outcome-overlay');
+    ui.outcome.setAttribute('data-testid', 'outcome-overlay');
+    ui.restart.addEventListener('click', () => {
+        simulation.restart();
+        autoPaused = false;
+        refreshUi();
     });
-    outcomeShown = false;
-    ui.log.setData('lines', []);
-    moodBubble.setText('今天也要把梦想拆成 Jira 子任务');
-    logMessage('新档开始: 你再次相信这次排期会比较健康。');
-    refreshUi();
+    ui.pause.addEventListener('click', () => {
+        autoPaused = !autoPaused;
+        refreshUi();
+    });
+    window.addEventListener('keydown', handleKeyboard);
+    ui.scene = scene;
 }
 
-function applyDelta(delta) {
-    Object.keys(delta).forEach((key) => {
-        if (key === 'progress') {
-            stats.projectProgress += delta[key];
-        } else {
-            stats[key] += delta[key];
+function createAutoTimer(scene) {
+    scene.time.addEvent({
+        delay: 1350,
+        loop: true,
+        callback: () => {
+            const before = simulation.getState();
+            if (autoPaused || before.pendingEvent || before.outcome) {
+                return;
+            }
+            const after = simulation.advanceAutoWeek();
+            animateWorkers(scene, after.lastTaskId);
+            refreshUi();
         }
     });
 }
 
-function clampStats() {
-    stats.money = Math.round(stats.money);
-    stats.code = Math.max(0, Math.round(stats.code));
-    stats.bugs = Math.max(0, Math.round(stats.bugs));
-    stats.joy = Phaser.Math.Clamp(Math.round(stats.joy), 0, 100);
-    stats.fatigue = Phaser.Math.Clamp(Math.round(stats.fatigue), 0, 100);
-    stats.dignity = Phaser.Math.Clamp(Math.round(stats.dignity), 0, 100);
-    stats.reputation = Phaser.Math.Clamp(Math.round(stats.reputation), 0, 100);
-    stats.projectProgress = Phaser.Math.Clamp(Math.round(stats.projectProgress), 0, 120);
+function chooseStrategy(card) {
+    simulation.chooseStrategy(card.id);
+    pulseStrategy(card.id);
+    refreshUi();
+}
+
+function chooseEvent(choiceId) {
+    simulation.chooseEvent(choiceId);
+    animateWorkers(ui.scene, 'event');
+    refreshUi();
+}
+
+function animateWorkers(scene, id) {
+    workerViews.forEach((worker, index) => {
+        const angle = id === 'rest' ? -6 : 7 + index * 2;
+        scene.tweens.add({ targets: worker.sprite, angle, duration: 120, yoyo: true, repeat: 1 });
+    });
+}
+
+function pulseStrategy(strategyId) {
+    ui.actionButtons.querySelectorAll('button').forEach((button) => {
+        button.classList.toggle('selected', button.dataset.strategyId === strategyId);
+    });
 }
 
 function refreshUi() {
-    ui.stats.setText([
-        `第 ${stats.day}/${stats.maxDays} 天  ${String(stats.hour).padStart(2, '0')}:00`,
-        `现金: ${stats.money}`,
-        `代码量: ${stats.code}`,
-        `Bug: ${stats.bugs}`,
-        `快乐: ${bar(stats.joy)}`,
-        `疲劳: ${bar(stats.fatigue)}`,
-        `尊严: ${bar(stats.dignity)}`,
-        `口碑: ${bar(stats.reputation)}`
-    ]);
+    const state = simulation.getState();
+    refreshStats(state);
+    refreshWeekTrack(state);
+    refreshBriefing(state);
+    refreshEmployees(state);
+    refreshMemory(state);
+    refreshOutcome(state);
+    refreshActionArea(state);
+    refreshAutoStatus(state);
+}
 
-    ui.project.setText([
-        `项目: 工位求生模拟器`,
-        `进度: ${bar(stats.projectProgress, 100)}`,
-        `核心循环: 接活 -> 熬夜 -> 修 Bug -> 交付 -> 继续接活`,
-        `失败条件: 没钱、没快乐、没尊严、或排期超过 15 天`
-    ]);
+function refreshStats(state) {
+    ui.company.innerHTML = [
+        statRow('周数', state.week, state.maxWeeks, `${state.week}/${state.maxWeeks}`),
+        plainRow('现金', state.coreStates.cash),
+        statRow('士气', state.coreStates.morale),
+        statRow('期待', state.coreStates.hype)
+    ].join('');
+    ui.project.innerHTML = [
+        statRow('进度', state.coreStates.progress),
+        statRow('质量', state.coreStates.quality),
+        plainRow('Bug', state.coreStates.bugs),
+        statRow('技术债', state.coreStates.debt)
+    ].join('');
+}
 
-    const pressure = stats.fatigue + stats.bugs - stats.joy;
-    if (!outcomeShown) {
-        if (pressure > 85) {
-            moodBubble.setText('我不是热爱游戏, 我是被需求热爱。');
-        } else if (stats.projectProgress > 70) {
-            moodBubble.setText('快完成了, 这句话通常最危险。');
-        } else if (stats.money < 50) {
-            moodBubble.setText('梦想很贵, 账户余额很幽默。');
-        } else {
-            moodBubble.setText('今天也要把梦想拆成 Jira 子任务');
+function refreshWeekTrack(state) {
+    const items = [];
+    for (let week = 1; week <= state.maxWeeks; week += 1) {
+        const className = week < state.week ? 'done' : week === state.week ? 'current' : '';
+        items.push(`<span class="${className}" title="第 ${week} 周"></span>`);
+    }
+    ui.weekTrack.innerHTML = items.join('');
+}
+
+function refreshBriefing(state) {
+    const pressure = getPressureText(state);
+    if (state.pendingEvent) {
+        ui.briefing.innerHTML = `<strong>${state.pendingEvent.title}</strong><p>${state.pendingEvent.body}</p>`;
+    } else if (state.outcome) {
+        ui.briefing.innerHTML = `<strong>${state.outcome.title}</strong><p>${state.outcome.body}</p>`;
+    } else {
+        ui.briefing.innerHTML = `<strong>${pressure.title}</strong><p>${pressure.body}</p>`;
+    }
+    ui.lastResult.textContent = state.lastResult;
+}
+
+function refreshOutcome(state) {
+    if (!state.outcome) {
+        ui.outcome.classList.remove('visible');
+        ui.outcome.innerHTML = '';
+        return;
+    }
+    ui.outcome.classList.add('visible');
+    ui.outcome.innerHTML = renderOutcome(state.outcome);
+}
+
+function refreshEmployees(state) {
+    ui.employee.innerHTML = state.employees.map((employee) => (
+        `<div>${employee.name}/${employee.role}: ${employee.task} - ${employee.mood}</div>`
+    )).join('');
+    workerViews.forEach((worker, index) => {
+        worker.bubble.setText(state.employees[index].mood);
+    });
+}
+
+function refreshMemory(state) {
+    const promises = state.promises.slice(0, 2).map((item) => item.kept ? `已兑现: ${item.text}` : `未兑现: ${item.text}`);
+    const sacrifices = state.sacrifices.slice(0, 2).map((item) => `牺牲: ${item}`);
+    const lines = [...promises, ...sacrifices, ...state.memoryLog.slice(0, 6)];
+    ui.memory.innerHTML = lines.map((line) => `<div>${line}</div>`).join('');
+}
+
+function renderOutcome(outcome) {
+    const resultMarkup = outcome.storefront
+        ? renderStorefront(outcome)
+        : renderResultPage(outcome);
+    return [
+        resultMarkup,
+        renderMemoryChains(outcome.memories),
+        renderTimeline(outcome.timeline)
+    ].join('');
+}
+
+function renderStorefront(outcome) {
+    const storefront = outcome.storefront;
+    return `
+        <section class="result-section storefront-section" data-testid="result-section" data-section="result" data-trace-id="${outcome.traceId}" data-source-fact-id="${firstSource(outcome)}">
+            <div class="storefront-cover ${outcome.kind}">
+                <span data-testid="outcome-kind">${outcome.kind}</span>
+                <strong>${escapeHtml(storefront.title)}</strong>
+                <small>${escapeHtml(storefront.coverTone)}</small>
+            </div>
+            <div class="storefront-copy" data-testid="storefront">
+                <h2>${escapeHtml(storefront.title)}</h2>
+                <p>${escapeHtml(storefront.subtitle)}</p>
+                <div class="storefront-tags">${storefront.tags.map((tag) => `<span>${escapeHtml(tag)}</span>`).join('')}</div>
+                <p class="review-summary">${escapeHtml(storefront.reviewSummary)}</p>
+                <div class="trace-list">${storefront.traces.map(renderTrace).join('')}</div>
+                <div class="storefront-columns">
+                    <div><b>离谱玩家评论</b>${storefront.comments.map((item) => `<p>${escapeHtml(item)}</p>`).join('')}</div>
+                    <div><b>更新记录</b>${storefront.updateNotes.map((item) => `<p>${escapeHtml(item)}</p>`).join('')}</div>
+                </div>
+            </div>
+        </section>
+    `;
+}
+
+function renderResultPage(outcome) {
+    const page = outcome.resultPage;
+    return `
+        <section class="result-section cancelled-section" data-testid="result-section" data-section="result" data-trace-id="${outcome.traceId}" data-source-fact-id="${firstSource(outcome)}">
+            <div class="storefront-cover ${outcome.kind}">
+                <span data-testid="outcome-kind">${outcome.kind}</span>
+                <strong>${escapeHtml(page.title)}</strong>
+                <small>${escapeHtml(page.subtitle)}</small>
+            </div>
+            <div class="storefront-copy" data-testid="cancelled-page">
+                <h2>${escapeHtml(page.title)}</h2>
+                <p>${escapeHtml(page.summary)}</p>
+                <div class="trace-list">${page.traces.map(renderTrace).join('')}</div>
+            </div>
+        </section>
+    `;
+}
+
+function renderTrace(trace) {
+    return `
+        <article class="result-trace" data-testid="result-trace" data-trace-id="${trace.traceId}" data-source-fact-id="${trace.sourceFactIds[0] || ''}">
+            <b>${escapeHtml(trace.label)}</b>
+            <p>${escapeHtml(trace.text)}</p>
+        </article>
+    `;
+}
+
+function renderMemoryChains(memories) {
+    return `
+        <section class="result-section memory-section" data-testid="result-section" data-section="memories">
+            <h3>员工与公司记忆</h3>
+            <div class="memory-chain-list">
+                ${memories.map((memory) => `
+                    <article data-testid="memory-chain" data-memory-type="${memory.type}" data-trace-id="${memory.traceId}" data-source-fact-id="${memory.sourceFactIds[0] || ''}">
+                        <b>${escapeHtml(memory.title)}</b>
+                        <p>${escapeHtml(memory.text)}</p>
+                    </article>
+                `).join('')}
+            </div>
+        </section>
+    `;
+}
+
+function renderTimeline(timeline) {
+    return `
+        <section class="result-section timeline-section" data-testid="result-section" data-section="timeline">
+            <h3>公司年表</h3>
+            <ol>
+                ${timeline.map((entry) => `
+                    <li data-testid="timeline-entry" data-trace-id="${entry.traceId}" data-source-fact-id="${entry.sourceFactIds[0] || ''}" data-explains-trace-id="${entry.explainsTraceId || ''}">
+                        <b>${escapeHtml(entry.title)}</b>
+                        <span>${escapeHtml(entry.text)}</span>
+                    </li>
+                `).join('')}
+            </ol>
+        </section>
+    `;
+}
+
+function refreshActionArea(state) {
+    ui.actionButtons.replaceChildren();
+    ui.actionButtons.classList.toggle('event-mode', Boolean(state.pendingEvent));
+    ui.actionButtons.classList.toggle('strategy-mode', !state.pendingEvent && !state.outcome);
+    if (state.outcome) {
+        ui.restart.textContent = '再开一局';
+        addDisabledButton('本局结算完成', state.outcome.body);
+        return;
+    }
+    ui.restart.textContent = '重新开公司';
+    if (state.pendingEvent) {
+        ui.pause.textContent = '事故暂停中';
+        ui.pause.disabled = true;
+        state.pendingEvent.choices.forEach((choice, index) => {
+            const button = document.createElement('button');
+            button.type = 'button';
+            button.className = 'action-card event';
+            button.innerHTML = `<strong><kbd>${index + 1}</kbd>${choice.title}</strong><span>${choice.memory}</span>`;
+            button.addEventListener('click', () => chooseEvent(choice.id));
+            ui.actionButtons.appendChild(button);
+        });
+        return;
+    }
+    ui.pause.disabled = false;
+    ui.pause.textContent = autoPaused ? '继续自动推进' : '暂停观察';
+    simulation.getStrategyCards().forEach((card, index) => {
+        const button = document.createElement('button');
+        button.type = 'button';
+        button.dataset.strategyId = card.id;
+        button.className = `action-card strategy ${card.tone}${state.activeStrategyId === card.id ? ' selected' : ''}`;
+        button.innerHTML = `<strong><kbd>${index + 1}</kbd>${card.title}</strong><span>${card.detail}</span><div class="effect-list"><em>${card.summary}</em></div>`;
+        button.addEventListener('click', () => chooseStrategy(card));
+        ui.actionButtons.appendChild(button);
+    });
+}
+
+function refreshAutoStatus(state) {
+    if (state.outcome) {
+        ui.autoStatus.textContent = '本局结束';
+        return;
+    }
+    if (state.pendingEvent) {
+        ui.autoStatus.textContent = '自动推进暂停: 等你处理事故';
+        return;
+    }
+    ui.autoStatus.textContent = autoPaused
+        ? `已暂停观察 / 当前策略: ${state.activeStrategyTitle}`
+        : `自动推进中 / 当前策略: ${state.activeStrategyTitle}`;
+}
+
+function handleKeyboard(event) {
+    const state = simulation.getState();
+    if (event.key.toLowerCase() === 'r') {
+        simulation.restart();
+        autoPaused = false;
+        refreshUi();
+        return;
+    }
+    if (event.code === 'Space') {
+        autoPaused = !autoPaused;
+        refreshUi();
+        return;
+    }
+    if (state.outcome || !['1', '2', '3', '4', '5', '6'].includes(event.key)) {
+        return;
+    }
+    const index = Number(event.key) - 1;
+    if (state.pendingEvent) {
+        const choice = state.pendingEvent.choices[index];
+        if (choice) {
+            chooseEvent(choice.id);
         }
+        return;
+    }
+    const card = simulation.getStrategyCards()[index];
+    if (card) {
+        chooseStrategy(card);
     }
 }
 
-function logMessage(message) {
-    const lines = ui.log && ui.log.getData('lines') ? ui.log.getData('lines') : [];
-    lines.unshift(message);
-    const trimmed = lines.slice(0, 8);
-    if (ui.log) {
-        ui.log.setData('lines', trimmed);
-        ui.log.setText(trimmed.join('\n\n'));
+function addDisabledButton(title, body) {
+    const button = document.createElement('button');
+    button.type = 'button';
+    button.disabled = true;
+    button.innerHTML = `<strong>${title}</strong><span>${body}</span>`;
+    ui.actionButtons.appendChild(button);
+}
+
+function getPressureText(state) {
+    const states = state.coreStates;
+    if (states.cash < 42) {
+        return { title: '现金危险', body: '再烧几周钱公司就会停摆。短期收入和少花钱都比体面更重要。' };
     }
+    if (states.morale < 35) {
+        return { title: '团队要散', body: '员工状态已经影响项目判断。继续压榨会很快触发散伙结局。' };
+    }
+    if (states.debt > 55) {
+        return { title: '技术债反噬', body: '每周都会被返工拖慢。继续赶进度会把上线版变成事故现场。' };
+    }
+    if (states.progress >= 75) {
+        return { title: '上线窗口', body: '项目快够上线了。现在的质量、Bug 和承诺会决定结算口碑。' };
+    }
+    if (state.promises.some((item) => !item.kept)) {
+        return { title: '承诺挂账', body: '玩家期待已经被拉高。兑现承诺能补口碑, 放着不管会变成上线风险。' };
+    }
+    return { title: '自动执行中', body: `你定策略, 小人自动干活。当前策略是「${state.activeStrategyTitle}」, 事故出现时会暂停等你拍板。` };
 }
 
-function bar(value, max = 100) {
-    const slots = 12;
-    const filled = Phaser.Math.Clamp(Math.round((value / max) * slots), 0, slots);
-    return `${'#'.repeat(filled)}${'-'.repeat(slots - filled)} ${value}/${max}`;
+function textStyle(size, color, lineSpacing = 0) {
+    return { fontFamily: 'Arial', fontSize: `${size}px`, color, lineSpacing };
 }
 
-function timeLabel() {
-    return `D${stats.day} ${String(stats.hour).padStart(2, '0')}:00`;
+function plainRow(label, value) {
+    return `<div class="stat-row"><span>${label}</span><span>${value}</span><b></b></div>`;
+}
+
+function statRow(label, value, max = 100, suffix = `${value}/${max}`) {
+    const safeValue = Math.min(Math.max(value, 0), max);
+    const percent = Math.round((safeValue / max) * 100);
+    const tone = percent >= 65 ? 'good' : percent >= 35 ? 'warn' : 'bad';
+    return `<div class="stat-row"><span>${label}</span><div class="meter ${tone}"><span style="width:${percent}%"></span></div><b>${suffix}</b></div>`;
+}
+
+function exposeDebugState() {
+    const isDevHost = ['localhost', '127.0.0.1', ''].includes(window.location.hostname);
+    if (!isDevHost && !window.location.search.includes('debug=1')) {
+        return;
+    }
+    window.__gameDebug = {
+        getState: () => {
+            const state = simulation.getState();
+            return {
+                week: state.week,
+                maxWeeks: state.maxWeeks,
+                coreStateCount: Object.keys(state.coreStates).length,
+                coreStates: state.coreStates,
+                cash: state.coreStates.cash,
+                progress: state.coreStates.progress,
+                quality: state.coreStates.quality,
+                bugs: state.coreStates.bugs,
+                debt: state.coreStates.debt,
+                morale: state.coreStates.morale,
+                hype: state.coreStates.hype,
+                reputation: state.reputation,
+                activeStrategyId: state.activeStrategyId,
+                activeStrategyTitle: state.activeStrategyTitle,
+                autoStep: state.autoStep,
+                autoPaused,
+                promiseCount: state.promises.length,
+                keptPromiseCount: state.promises.filter((item) => item.kept).length,
+                sacrificeCount: state.sacrifices.length,
+                legacyCount: state.legacy.length,
+                runFacts: state.runFacts,
+                runFactCount: state.runFacts.length,
+                employeeCount: state.employees.length,
+                employeeTasks: state.employees.map((employee) => employee.task),
+                memoryLines: state.memoryLog,
+                pendingEventTitle: state.pendingEvent ? state.pendingEvent.title : null,
+                outcomeTitle: state.outcome ? state.outcome.title : null,
+                outcomeKind: state.outcome ? state.outcome.kind : null,
+                outcome: state.outcome,
+                storefrontTraceCount: state.outcome && state.outcome.storefront ? state.outcome.storefront.traces.length : 0,
+                memoryChainCount: state.outcome ? state.outcome.memories.length : 0,
+                timelineCount: state.outcome ? state.outcome.timeline.length : 0,
+                outcomeShown: Boolean(state.outcome)
+            };
+        },
+        chooseTask: (id) => {
+            simulation.chooseTask(id);
+            refreshUi();
+        },
+        chooseStrategy: (id) => {
+            simulation.chooseStrategy(id);
+            refreshUi();
+        },
+        advanceAutoWeek: () => {
+            simulation.advanceAutoWeek();
+            refreshUi();
+        },
+        chooseEvent: (id) => {
+            simulation.chooseEvent(id);
+            refreshUi();
+        },
+        forceOutcome: (kind) => {
+            simulation.debugForceOutcome(kind);
+            refreshUi();
+        }
+    };
+}
+
+function firstSource(outcome) {
+    return outcome.sourceFactIds && outcome.sourceFactIds.length > 0 ? outcome.sourceFactIds[0] : '';
+}
+
+function escapeHtml(value) {
+    return String(value)
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;')
+        .replace(/'/g, '&#039;');
 }
